@@ -2395,6 +2395,10 @@ body {
   color: rgba(255, 255, 255, 0.28);
 }
 
+div#readiness-outcome {
+  padding-top: 20px;
+}
+
 /* ==========================================================================
    PERSISTENT STICKY BOTTOM CONVERSION BAR (Desktop Floating + Mobile Fixed)
    ========================================================================== */
