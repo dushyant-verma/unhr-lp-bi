@@ -48,6 +48,13 @@
       if (utm.utm_source) url.searchParams.set('utm_source', utm.utm_source);
       if (utm.utm_medium) url.searchParams.set('utm_medium', utm.utm_medium);
       if (utm.utm_campaign) url.searchParams.set('utm_campaign', utm.utm_campaign);
+
+      // Preserve submitted Header CTA Popup lead details so visitor is not asked again
+      if (window.UnHrLeadState) {
+        if (window.UnHrLeadState.fullName) url.searchParams.set('name', window.UnHrLeadState.fullName);
+        if (window.UnHrLeadState.email) url.searchParams.set('email', window.UnHrLeadState.email);
+        if (window.UnHrLeadState.phone) url.searchParams.set('phone', window.UnHrLeadState.phone);
+      }
       if (assessmentData && typeof assessmentData.score === 'number') {
         url.searchParams.set('hr_readiness_score', assessmentData.score + '/' + assessmentData.maxScore);
       }

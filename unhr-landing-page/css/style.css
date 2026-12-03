@@ -2440,6 +2440,187 @@ div#readiness-outcome {
   color: #FFFFFF;
 }
 
+/* ==========================================================================
+   HEADER CTA POPUP LEAD MODAL
+   ========================================================================== */
+.unhr-landing .unhr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.unhr-landing .unhr-modal[hidden] {
+  display: none;
+}
+
+.unhr-landing .unhr-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(17, 17, 17, 0.68);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.unhr-landing .unhr-modal.is-open .unhr-modal__backdrop {
+  opacity: 1;
+}
+
+.unhr-landing .unhr-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  background-color: #FFFFFF;
+  color: var(--unhr-text);
+  border-radius: var(--unhr-radius-lg);
+  padding: 36px 32px 32px;
+  box-shadow: 0 28px 64px rgba(17, 17, 17, 0.28);
+  border: 1px solid var(--unhr-border);
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.unhr-landing .unhr-modal.is-open .unhr-modal__dialog {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.unhr-landing .unhr-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--unhr-border);
+  background-color: var(--unhr-bg-alt);
+  color: var(--unhr-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--unhr-transition), transform var(--unhr-transition);
+}
+
+.unhr-landing .unhr-modal__close:hover {
+  background-color: #EAEAEF;
+  transform: rotate(90deg);
+}
+
+.unhr-landing .unhr-modal__title {
+  font-size: clamp(1.5rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 10px;
+  padding-right: 28px;
+}
+
+.unhr-landing .unhr-modal__subtitle {
+  font-size: 0.96rem;
+  color: var(--unhr-text-muted);
+  margin-bottom: 24px;
+  line-height: 1.55;
+}
+
+.unhr-landing .unhr-modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.unhr-landing .unhr-modal__field label {
+  display: block;
+  font-family: var(--unhr-font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--unhr-text);
+  margin-bottom: 6px;
+}
+
+.unhr-landing .unhr-req {
+  color: var(--unhr-accent);
+}
+
+.unhr-landing .unhr-modal__field input {
+  width: 100%;
+  height: 48px;
+  padding: 12px 14px;
+  border-radius: var(--unhr-radius-sm);
+  border: 1.5px solid var(--unhr-border-strong);
+  background-color: #FFFFFF;
+  font-family: var(--unhr-font-body);
+  font-size: 0.96rem;
+  color: var(--unhr-text);
+  transition: border-color var(--unhr-transition), box-shadow var(--unhr-transition);
+}
+
+.unhr-landing .unhr-modal__field input:focus {
+  outline: none;
+  border-color: var(--unhr-accent);
+  box-shadow: 0 0 0 3px var(--unhr-accent-soft);
+}
+
+.unhr-landing .unhr-modal__field input.is-invalid {
+  border-color: var(--unhr-danger);
+  box-shadow: 0 0 0 3px rgba(155, 44, 44, 0.12);
+}
+
+.unhr-landing .unhr-field-error {
+  margin-top: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--unhr-danger);
+}
+
+.unhr-landing .unhr-field-error--submit {
+  margin-top: 0;
+  padding: 10px 12px;
+  border-radius: var(--unhr-radius-sm);
+  background-color: var(--unhr-danger-soft);
+  border: 1px solid rgba(155, 44, 44, 0.2);
+}
+
+.unhr-landing .unhr-cta--modal {
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.unhr-landing .unhr-cta--modal:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.unhr-landing .unhr-modal__success {
+  text-align: center;
+  padding-top: 10px;
+}
+
+.unhr-landing .unhr-modal__success .unhr-modal__title {
+  padding-right: 0;
+}
+
+.unhr-landing .unhr-modal__success-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--unhr-success-soft);
+  color: var(--unhr-success);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
 /* Scroll Reveal Animations */
 .unhr-landing [data-reveal] {
   opacity: 0;

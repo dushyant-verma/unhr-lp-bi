@@ -212,3 +212,22 @@
   }
 }
 
+@media (max-width: 640px) {
+  .unhr-landing .unhr-modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .unhr-landing .unhr-modal__dialog {
+    max-width: 100%;
+    border-radius: 22px 22px 0 0;
+    padding: 28px 20px calc(24px + env(safe-area-inset-bottom));
+    transform: translateY(32px);
+    max-height: 92vh;
+  }
+
+  .unhr-landing .unhr-modal.is-open .unhr-modal__dialog {
+    transform: translateY(0);
+  }
+}
+

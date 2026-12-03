@@ -81,15 +81,15 @@
         </nav>
 
         <div class="unhr-header__actions">
-          <a href="#readiness-booking" class="unhr-cta unhr-cta--sm" data-cta="header_people_audit">
-            <span>Book People Audit</span>
+          <button type="button" id="unhr-header-cta" class="unhr-cta unhr-cta--sm" data-cta="header_people_audit" aria-haspopup="dialog" aria-controls="unhr-lead-modal">
+            <span>Book Your Free People Audit</span>
             <span class="unhr-cta__badge" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
                 <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                   stroke-linejoin="round" />
               </svg>
             </span>
-          </a>
+          </button>
           <button type="button" class="unhr-hamburger" id="unhr-hamburger" aria-label="Open navigation menu"
             aria-expanded="false" aria-controls="unhr-mobile-menu">
             <svg class="unhr-hamburger__open" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -1430,6 +1430,81 @@
       </div>
     </div>
 
+    <!-- =========================================================
+         HEADER CTA POPUP LEAD MODAL
+         ========================================================= -->
+    <div class="unhr-modal" id="unhr-lead-modal" role="dialog" aria-modal="true" aria-labelledby="unhr-modal-title" hidden>
+      <div class="unhr-modal__backdrop" data-modal-close></div>
+      <div class="unhr-modal__dialog">
+        <button type="button" class="unhr-modal__close" id="unhr-modal-close" aria-label="Close popup">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <!-- Form View -->
+        <div class="unhr-modal__body" id="unhr-lead-form-view">
+          <span class="unhr-eyebrow">Free 45-Minute People Audit</span>
+          <h2 class="unhr-modal__title" id="unhr-modal-title">Let's Get to Know Your Business.</h2>
+          <p class="unhr-modal__subtitle">
+            Share a few details and take the first step towards a better HR system.
+          </p>
+
+          <form id="unhr-lead-form" class="unhr-modal__form" novalidate>
+            <div class="unhr-modal__field">
+              <label for="lead-full-name">Full Name <span class="unhr-req" aria-hidden="true">*</span></label>
+              <input type="text" id="lead-full-name" name="fullName" autocomplete="name" required placeholder="Enter your full name">
+              <p class="unhr-field-error" id="lead-error-name" role="alert" hidden></p>
+            </div>
+
+            <div class="unhr-modal__field">
+              <label for="lead-phone">Phone Number <span class="unhr-req" aria-hidden="true">*</span></label>
+              <input type="tel" id="lead-phone" name="phone" autocomplete="tel" required placeholder="Enter your mobile number" inputmode="tel">
+              <p class="unhr-field-error" id="lead-error-phone" role="alert" hidden></p>
+            </div>
+
+            <div class="unhr-modal__field">
+              <label for="lead-email">Work Email <span class="unhr-req" aria-hidden="true">*</span></label>
+              <input type="email" id="lead-email" name="email" autocomplete="email" required placeholder="Enter your work email">
+              <p class="unhr-field-error" id="lead-error-email" role="alert" hidden></p>
+            </div>
+
+            <p class="unhr-field-error unhr-field-error--submit" id="lead-error-submit" role="alert" hidden></p>
+
+            <button type="submit" class="unhr-cta unhr-cta--modal" id="lead-submit-btn">
+              <span id="lead-submit-label">Continue to People Audit</span>
+              <span class="unhr-cta__badge" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                  <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Success View (Shown only after verified server confirmation) -->
+        <div class="unhr-modal__body unhr-modal__success" id="unhr-lead-success-view" hidden>
+          <div class="unhr-modal__success-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2 class="unhr-modal__title">Thank you! Your details have been received.</h2>
+          <p class="unhr-modal__subtitle">
+            Let's take the next step towards building a better HR system.
+          </p>
+          <button type="button" class="unhr-cta unhr-cta--modal" id="lead-continue-btn">
+            <span>Continue to People Audit</span>
+            <span class="unhr-cta__badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
   </div><!-- /.unhr-landing -->
 
   <!-- Modular Vanilla JS -->
@@ -1437,6 +1512,7 @@
   <script src="js/calculator.js" defer></script>
   <script src="js/booking.js" defer></script>
   <script src="js/readiness-check.js" defer></script>
+  <script src="js/lead-modal.js" defer></script>
 </body>
 
 </html>
