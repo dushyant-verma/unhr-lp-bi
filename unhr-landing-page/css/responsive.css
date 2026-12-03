@@ -1,0 +1,214 @@
+/* ==========================================================================
+   UnHr Landing Page — Responsive Breakpoints
+   Tested for 1440px, 1024px, 768px, 390px, and 375px
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .unhr-landing .unhr-section {
+    padding-block: 76px;
+  }
+
+  .unhr-landing .unhr-hero__grid,
+  .unhr-landing .unhr-split,
+  .unhr-landing .unhr-split--reverse,
+  .unhr-landing .unhr-calc-card,
+  .unhr-landing .unhr-proof-feature-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .unhr-landing .unhr-split--reverse .unhr-split__media {
+    order: -1;
+  }
+
+  .unhr-landing .unhr-pain-grid,
+  .unhr-landing .unhr-services-grid,
+  .unhr-landing .unhr-timeline,
+  .unhr-landing .unhr-opp-grid,
+  .unhr-landing .unhr-testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .unhr-landing .unhr-pain-card--wide {
+    grid-column: span 2;
+  }
+
+  .unhr-landing .unhr-deliverables-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .unhr-landing .unhr-logo-tile {
+    flex: 0 0 165px;
+    height: 76px;
+  }
+}
+
+@media (max-width: 920px) {
+  .unhr-landing .unhr-nav,
+  .unhr-landing .unhr-header__actions .unhr-cta {
+    display: none;
+  }
+
+  .unhr-landing .unhr-hamburger {
+    display: flex;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .unhr-landing .unhr-section {
+    padding-block: 60px;
+  }
+
+  .unhr-landing .unhr-hero {
+    padding-top: 36px;
+    padding-bottom: 64px;
+  }
+
+  .unhr-landing .unhr-pain-grid,
+  .unhr-landing .unhr-services-grid,
+  .unhr-landing .unhr-timeline,
+  .unhr-landing .unhr-opp-grid,
+  .unhr-landing .unhr-compare-grid,
+  .unhr-landing .unhr-fit-grid,
+  .unhr-landing .unhr-deliverables-grid,
+  .unhr-landing .unhr-testimonials-grid,
+  .unhr-landing .unhr-case-placeholder__cols,
+  .unhr-landing .unhr-footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .unhr-landing .unhr-pain-card--wide {
+    grid-column: span 1;
+  }
+
+  .unhr-landing .unhr-pain-closing {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .unhr-landing .unhr-calc-card,
+  .unhr-landing .unhr-readiness-shell,
+  .unhr-landing .unhr-compare-col,
+  .unhr-landing .unhr-fit-col {
+    padding: 24px 20px;
+  }
+
+  .unhr-landing .unhr-calc-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .unhr-landing .unhr-hero__caption-bar,
+  .unhr-landing .unhr-hero__diptych,
+  .unhr-landing .unhr-promise-split {
+    grid-template-columns: 1fr;
+  }
+
+  .unhr-landing .unhr-logo-marquee__group {
+    gap: 14px;
+    padding-right: 14px;
+  }
+
+  .unhr-landing .unhr-logo-tile {
+    flex: 0 0 148px;
+    height: 70px;
+    padding: 10px 14px;
+  }
+
+  .unhr-landing .unhr-trust-bar {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .unhr-landing .unhr-trust-stat + .unhr-trust-stat {
+    border-left: 0;
+    border-top: 1px solid var(--unhr-border);
+    padding-top: 20px;
+  }
+
+  /* Section 08 Zig-Zag Pill Timeline collapses cleanly on mobile */
+  .unhr-landing .unhr-zigzag::before,
+  .unhr-landing .unhr-zigzag__node {
+    display: none;
+  }
+
+  .unhr-landing .unhr-zigzag__row:nth-child(odd),
+  .unhr-landing .unhr-zigzag__row:nth-child(even) {
+    justify-content: stretch;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .unhr-landing .unhr-zigzag__pill,
+  .unhr-landing .unhr-zigzag__row:nth-child(even) .unhr-zigzag__pill {
+    padding: 12px 16px;
+    border-radius: var(--unhr-radius-md);
+  }
+
+  .unhr-landing .unhr-zigzag__row:nth-child(even) .unhr-zigzag__badge {
+    order: 2;
+  }
+
+  /* Compact Full-Width Fixed Bottom Conversion Bar on Mobile */
+  .unhr-landing .unhr-sticky-bar {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: none;
+    width: 100%;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .unhr-landing .unhr-sticky-bar.is-hidden {
+    transform: translateY(110%);
+  }
+
+  .unhr-landing .unhr-sticky-bar__text {
+    display: none;
+  }
+
+  .unhr-landing .unhr-sticky-bar .unhr-cta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .unhr-landing .unhr-footer {
+    padding-bottom: 92px;
+  }
+
+  .unhr-landing .unhr-footer__minimal {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .unhr-landing .unhr-footer__meta {
+    gap: 8px;
+  }
+
+  .unhr-landing .unhr-footer__sep {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .unhr-landing .unhr-container {
+    padding-inline: 18px;
+  }
+
+  .unhr-landing .unhr-slider-group__header {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .unhr-landing .unhr-btn--lg {
+    width: 100%;
+    padding: 15px 20px;
+  }
+}
+
